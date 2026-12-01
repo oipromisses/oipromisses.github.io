@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Assinaturas de E-mail | NTEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --s950: #020617; --s900: #0f172a; --s800: #1e293b; --s700: #334155; --s600: #475569;
+    --s500: #64748b; --s400: #94a3b8; --s300: #cbd5e1; --s200: #e2e8f0; --s100: #f1f5f9;
+    --blue: #2563eb; --blue5: #3b82f6; --blue4: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; margin: 0; }
+  body {
+    background: var(--s900); color: var(--s200);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 14px; line-height: 1.5; position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select { font-family: inherit; }
+  .glow { position: absolute; top: 0; left: 0; width: 100%; height: 288px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(2,6,23,.8), rgba(15,23,42,0)); }
+
+  /* ---------- Cabeçalho do NTEC (modo escuro) ---------- */
+  .topo { position: relative; z-index: 5; background: linear-gradient(135deg, #111827 0%, #1e3a8a 100%);
+    color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,.1); box-shadow: 0 4px 6px -1px rgba(0,0,0,.25); }
+  .topo-in { display: flex; align-items: center; gap: 24px; padding: 22px 48px; }
+  .marca { display: flex; align-items: center; gap: 16px; }
+  .btn-circ { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: #fff; font-size: 15px; }
+  .logo { font-weight: 800; font-size: 30px; letter-spacing: 2px; color: #fff; line-height: 1;
+    display: flex; align-items: center; gap: 8px; }
+  .logo i { font-size: 22px; color: #60a5fa; }
+  .saudacao { flex: 1; font-size: 24px; letter-spacing: -.02em; padding-left: 8px; }
+  .saudacao span { color: rgba(219,234,254,.9); font-weight: 300; }
+  .saudacao strong { font-weight: 600; color: #fff; }
+  .ferramentas { display: flex; align-items: center; gap: 12px; }
+  .sino { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; font-size: 18px; opacity: .85; position: relative; }
+  .perfil { display: flex; align-items: center; gap: 10px; padding: 5px 11px 5px 5px; border-radius: 999px; margin-left: 6px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; padding: 3px; background: rgba(255,255,255,.28); position: relative; }
+  .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #1e3a8a; }
+  .online { position: absolute; top: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; border: 2px solid #1e3a8a; }
+  .perfil-txt { display: flex; flex-direction: column; gap: 3px; line-height: 1.15; }
+  .perfil-nome { font-size: 13.5px; font-weight: 700; }
+  .insignias { display: inline-flex; gap: 6px; align-self: flex-start; padding: 3px 7px; border-radius: 7px;
+    background: rgba(15,23,42,.75); box-shadow: 0 0 0 1px rgba(255,255,255,.12); font-size: 10px; }
+  .perfil > .fa-chevron-down { font-size: 10px; opacity: .6; }
+
+  /* ---------- Conteúdo ---------- */
+  main { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 26px 48px 0; }
+  .cab { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+  .voltar { width: 40px; height: 40px; margin-top: 4px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center;
+    background: var(--s800); border: 1px solid var(--s700); color: var(--s300); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .trilha { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--s400); margin-bottom: 4px; }
+  .trilha .sep { font-size: 8px; opacity: .5; }
+  .trilha b { color: #fff; font-weight: 700; }
+  h1 { margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -.025em; color: #fff; display: flex; align-items: center; gap: 12px; }
+  h1 i { color: var(--blue5); }
+  .sub { margin: 6px 0 0; font-size: 14px; color: var(--s400); }
+
+  .aviso { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 18px; padding: 11px 16px; border-radius: 12px;
+    border: 1px solid rgba(245,158,11,.3); background: rgba(245,158,11,.1); color: #fde68a; font-size: 13.5px; line-height: 1.5; }
+  .aviso i { margin-top: 3px; }
+
+  .grade { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start; }
+  .cartao { background: var(--s800); border: 1px solid var(--s700); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+
+  .filtros { padding: 14px 16px; border-bottom: 1px solid var(--s700); display: flex; gap: 12px; }
+  .busca { position: relative; flex: 1; }
+  .busca i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--s400); font-size: 13px; }
+  .campo { width: 100%; padding: 8px 12px 8px 36px; border-radius: 12px; background: rgba(15,23,42,.5); border: 1px solid var(--s700);
+    color: var(--s200); font-size: 14px; outline: none; }
+  .campo::placeholder { color: var(--s500); }
+  .sel { padding: 8px 36px 8px 12px; border-radius: 12px; background: rgba(15,23,42,.5); border: 1px solid var(--s700); color: var(--s200);
+    font-size: 14px; position: relative; display: flex; align-items: center; min-width: 190px; }
+  .sel i { position: absolute; right: 12px; font-size: 10px; color: var(--s400); }
+
+  .barra { padding: 9px 16px; border-bottom: 1px solid var(--s700); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(15,23,42,.4); }
+  .marcar { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--s300); }
+  .barra-dir { display: flex; align-items: center; gap: 12px; }
+  .contador { font-size: 12px; color: var(--s400); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; border: 0; font-size: 12px; font-weight: 700;
+    background: var(--blue); color: #fff; transition: opacity .25s, background .25s; white-space: nowrap; }
+  .btn[disabled] { opacity: .4; }
+  .btn.cinza { background: var(--s700); color: var(--s200); }
+
+  .chk { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--s500); background: var(--s900); flex-shrink: 0;
+    display: grid; place-items: center; font-size: 9px; color: transparent; transition: background .2s, border-color .2s; }
+  .chk.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .lista > .linha { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(51,65,85,.6); transition: background .3s; }
+  .lista > .linha:first-child { border-top: 0; }
+  .linha.atual { background: rgba(59,130,246,.1); box-shadow: inset 3px 0 0 var(--blue5); }
+  .info { min-width: 0; flex: 1; }
+  .nome { font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nome .setor { font-weight: 400; color: var(--s400); }
+  .nome i { font-size: 10px; color: var(--blue5); margin-right: 4px; }
+  .mail { font-size: 12px; color: var(--s400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .erro { font-size: 11px; color: #f43f5e; }
+  .situ { text-align: right; flex-shrink: 0; }
+  .pill { display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; transition: background .35s, color .35s; }
+  .p-pendente { background: var(--s700); color: var(--s300); }
+  .p-aplicada { background: rgba(16,185,129,.15); color: #6ee7b7; }
+  .p-desatualizada { background: rgba(245,158,11,.15); color: #fcd34d; }
+  .p-falha { background: rgba(244,63,94,.15); color: #fda4af; }
+  .quando { font-size: 10px; color: var(--s400); margin-top: 2px; min-height: 15px; }
+
+  /* Prévia */
+  .prev-cab { padding: 14px 20px; border-bottom: 1px solid var(--s700); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .prev-cab h3 { margin: 0; font-size: 14px; font-weight: 700; color: #fff; }
+  .prev-cab p { margin: 0; font-size: 12px; color: var(--s400); }
+  .pers { padding: 10px 20px; border-bottom: 1px solid var(--s700); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(15,23,42,.4); }
+  .pers p { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--s400); }
+  .palco { padding: 16px; background: rgba(15,23,42,.6); }
+  .papel { background: #fff; border-radius: 8px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .atenc { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
+
+  /* Assinatura (mesma estrutura do HTML enviado ao Gmail, com dados fictícios) */
+  .ass { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #0f172a; }
+  .ass-topo { display: flex; align-items: center; }
+  .ass-foto { padding: 3px; border: 2px solid #3058a0; border-radius: 43px; flex-shrink: 0; }
+  .ass-foto img { display: block; width: 70px; height: 70px; border-radius: 50%; object-fit: cover; }
+  .haste { width: 1px; align-self: stretch; background: #e2e8f0; margin: 0 18px; }
+  .ass-nome { font-size: 18px; font-weight: 600; line-height: 23px; letter-spacing: -.2px; }
+  .ass-setor { font-size: 9px; font-weight: 600; line-height: 13px; color: #3058a0; text-transform: uppercase; letter-spacing: 1.3px; padding-top: 3px; }
+  .ass-cont { margin-top: 10px; }
+  .ass-cont div { display: flex; align-items: center; gap: 8px; font-size: 11.5px; line-height: 16px; color: #64748b; padding-bottom: 4px; }
+  .ass-cont i { width: 12px; text-align: center; font-size: 11px; color: #3058a0; }
+  .ass-redes { display: flex; gap: 10px; margin-top: 4px; font-size: 15px; color: #3058a0; }
+  .ass-rodape { margin-top: 14px; border-top: 1px solid #e5e7eb; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; }
+  .ass-marca { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #3058a0; }
+  .ass-powered { font-size: 9.5px; color: #94a3b8; letter-spacing: .4px; }
+  .ass-powered b { color: #3058a0; }
+  .ass-lgpd { margin-top: 10px; border-left: 2px solid #dbe4f3; padding: 2px 0 2px 10px; font-size: 9px; line-height: 13px; color: #a0aec0; }
+
+  @keyframes giro { to { transform: rotate(360deg); } }
+  .gira { animation: giro .8s linear infinite; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <div class="marca">
+      <span class="btn-circ"><i class="fas fa-arrow-left"></i></span>
+      <span class="logo">NTEC</span>
+    </div>
+    <div class="saudacao"><span>Boa tarde,</span> <strong>Lucas</strong></div>
+    <div class="ferramentas">
+      <span class="sino"><i class="fas fa-bell"></i></span>
+      <span class="perfil">
+        <span class="avatar"><img src="../foto.jpg" alt=""><span class="online"></span></span>
+        <span class="perfil-txt">
+          <span class="perfil-nome">Lucas Rocha</span>
+          <span class="insignias"><i class="fas fa-code" style="color:#6366f1"></i><i class="fas fa-hourglass-half" style="color:#f59e0b"></i><i class="fas fa-bolt" style="color:#10b981"></i></span>
+        </span>
+        <i class="fas fa-chevron-down"></i>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="cab">
+    <span class="voltar"><i class="fas fa-arrow-left"></i></span>
+    <div>
+      <nav class="trilha"><i class="fas fa-home"></i><i class="fas fa-chevron-right sep"></i><span>Módulo de TI</span><i class="fas fa-chevron-right sep"></i><b>Assinaturas de E-mail</b></nav>
+      <h1><i class="fas fa-signature"></i> Assinaturas de E-mail</h1>
+      <p class="sub">Assinatura padrão da empresa, gerada pelo cadastro de cada usuário e aplicada direto no Gmail.</p>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <i class="fas fa-circle-info"></i>
+    <span>Novo modelo padrão: quem está com a assinatura antiga aparece como <b>Desatualizada</b> e só passa para a nova quando você aplicar. Quando a foto de perfil muda no NTEC, só quem já está no modelo novo é atualizado sozinho.</span>
+  </div>
+
+  <div class="grade">
+    <section class="cartao">
+      <div class="filtros">
+        <div class="busca"><i class="fas fa-magnifying-glass"></i><input class="campo" type="text" placeholder="Buscar por nome, e-mail ou setor..." tabindex="-1"></div>
+        <div class="sel">Todas as situações <i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="barra">
+        <span class="marcar"><span class="chk"><i class="fas fa-check"></i></span> Marcar visíveis</span>
+        <div class="barra-dir">
+          <span class="contador" id="contador">42 usuários · 2 selecionados</span>
+          <button class="btn" id="btnLote" type="button" tabindex="-1"><i class="fas fa-paper-plane"></i> <span>Aplicar selecionados</span></button>
+        </div>
+      </div>
+      <div class="lista" id="lista">
+        <div class="linha">
+          <span class="chk"><i class="fas fa-check"></i></span>
+          <div class="info"><div class="nome"><i class="fas fa-image"></i>Ana Souza <span class="setor">· Recursos Humanos</span></div><div class="mail">ana.souza@empresa.com.br</div></div>
+          <div class="situ"><span class="pill p-aplicada">Aplicada</span><div class="quando">28/11/2026 09:14</div></div>
+        </div>
+        <div class="linha" data-lote="1">
+          <span class="chk on"><i class="fas fa-check"></i></span>
+          <div class="info"><div class="nome">Bruno Lima <span class="setor">· Financeiro</span></div><div class="mail">bruno.lima@empresa.com.br</div></div>
+          <div class="situ"><span class="pill p-desatualizada">Desatualizada</span><div class="quando">14/10/2026 16:02</div></div>
+        </div>
+        <div class="linha" data-lote="1">
+          <span class="chk on"><i class="fas fa-check"></i></span>
+          <div class="info"><div class="nome">Carla Mendes <span class="setor">· Qualidade</span></div><div class="mail">carla.mendes@empresa.com.br</div></div>
+          <div class="situ"><span class="pill p-pendente">Não aplicada</span><div class="quando"></div></div>
+        </div>
+        <div class="linha">
+          <span class="chk"><i class="fas fa-check"></i></span>
+          <div class="info"><div class="nome">Diego Alves <span class="setor">· Comercial</span></div><div class="mail">diego.alves@empresa.com.br</div><div class="erro">Conta suspensa no Workspace.</div></div>
+          <div class="situ"><span class="pill p-falha">Com falha</span><div class="quando">30/11/2026 11:47</div></div>
+        </div>
+        <div class="linha atual">
+          <span class="chk"><i class="fas fa-check"></i></span>
+          <div class="info"><div class="nome"><i class="fas fa-image"></i>Lucas Rocha <span class="setor">· Tecnologia da Informação</span></div><div class="mail">lucas.rocha@empresa.com.br</div></div>
+          <div class="situ"><span class="pill p-aplicada">Aplicada</span><div class="quando">01/12/2026 08:05</div></div>
+        </div>
+        <div class="linha">
+          <span class="chk"><i class="fas fa-check"></i></span>
+          <div class="info"><div class="nome">Marina Teixeira <span class="setor">· Engenharia</span></div><div class="mail">marina.teixeira@empresa.com.br</div></div>
+          <div class="situ"><span class="pill p-pendente">Não aplicada</span><div class="quando"></div></div>
+        </div>
+        <div class="linha">
+          <span class="chk"><i class="fas fa-check"></i></span>
+          <div class="info"><div class="nome"><i class="fas fa-palette"></i>Paula Costa <span class="setor">· Marketing</span></div><div class="mail">paula.costa@empresa.com.br</div></div>
+          <div class="situ"><span class="pill p-aplicada">Aplicada</span><div class="quando">25/11/2026 15:30</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <div class="prev-cab">
+        <div><h3>Prévia</h3><p>lucas.rocha@empresa.com.br</p></div>
+        <button class="btn" type="button" tabindex="-1"><i class="fas fa-check"></i> Aplicar no Gmail</button>
+      </div>
+      <div class="pers">
+        <p>Assinatura personalizada: envie a arte pronta (PNG ou JPG). O aviso de confidencialidade entra embaixo automaticamente.</p>
+        <button class="btn" type="button" tabindex="-1"><i class="fas fa-image"></i> Enviar arte</button>
+      </div>
+      <div class="palco">
+        <div class="papel">
+          <div class="atenc">Atenciosamente,</div>
+          <div class="ass">
+            <div class="ass-topo">
+              <div class="ass-foto"><img src="../foto.jpg" alt="Lucas Rocha"></div>
+              <div class="haste"></div>
+              <div>
+                <div class="ass-nome">Lucas Rocha</div>
+                <div class="ass-setor">Tecnologia da Informação</div>
+                <div class="ass-cont">
+                  <div><i class="fas fa-envelope"></i>lucas.rocha@empresa.com.br</div>
+                  <div><i class="fas fa-globe"></i>empresa.com.br</div>
+                  <div><i class="fas fa-location-dot"></i>Av. Exemplo, 1000 · Distrito Industrial</div>
+                </div>
+                <div class="ass-redes"><i class="fab fa-whatsapp"></i><i class="fab fa-instagram"></i><i class="fab fa-linkedin"></i><i class="fab fa-youtube"></i></div>
+              </div>
+            </div>
+            <div class="ass-rodape">
+              <span class="ass-marca">EMPRESA</span>
+              <span class="ass-powered">Powered by&nbsp;&nbsp;<b>NTEC</b></span>
+            </div>
+            <div class="ass-lgpd">Esta mensagem e seus anexos são confidenciais e destinados exclusivamente aos destinatários indicados. Se você a recebeu por engano, avise o remetente e apague-a. Antes de encaminhá-la para fora do domínio da empresa, confirme que o destinatário está autorizado a receber estas informações, conforme a LGPD.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var btn = document.getElementById('btnLote');
+    var rotulo = btn.querySelector('span');
+    var icone = btn.querySelector('i');
+    var contador = document.getElementById('contador');
+    var linhas = Array.prototype.slice.call(document.querySelectorAll('.linha[data-lote]'));
+    var originais = linhas.map(function (l) {
+      return { cls: l.querySelector('.pill').className, txt: l.querySelector('.pill').textContent, quando: l.querySelector('.quando').textContent };
+    });
+
+    function aplicar() {
+      icone.className = 'fas fa-circle-notch gira';
+      rotulo.textContent = 'Aplicando...';
+      linhas.forEach(function (l, i) {
+        setTimeout(function () {
+          var p = l.querySelector('.pill');
+          p.className = 'pill p-aplicada';
+          p.textContent = 'Aplicada';
+          l.querySelector('.quando').textContent = '01/12/2026 14:3' + (2 + i);
+          l.querySelector('.chk').classList.remove('on');
+          if (i === linhas.length - 1) {
+            icone.className = 'fas fa-paper-plane';
+            rotulo.textContent = 'Aplicar selecionados';
+            btn.disabled = true;
+            contador.textContent = '42 usuários';
+          }
+        }, 1100 + i * 900);
+      });
+      setTimeout(restaurar, 7000);
+    }
+
+    function restaurar() {
+      linhas.forEach(function (l, i) {
+        var p = l.querySelector('.pill');
+        p.className = originais[i].cls;
+        p.textContent = originais[i].txt;
+        l.querySelector('.quando').textContent = originais[i].quando;
+        l.querySelector('.chk').classList.add('on');
+      });
+      btn.disabled = false;
+      contador.textContent = '42 usuários · 2 selecionados';
+      setTimeout(aplicar, 2600);
+    }
+
+    setTimeout(aplicar, 2200);
+  } catch (e) { /* vitrine estática: sem efeito se algo falhar */ }
+})();
+</script>
+</body>
+</html>

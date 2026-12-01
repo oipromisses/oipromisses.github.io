@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Votação CIPA | NTEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  /* Tela do tablet de votação: fundo branco, tudo grande para ser lido de longe (tablet deitado, 1280x800). */
+  :root {
+    --text:#0B1220; --muted:#475467; --soft:#667085; --line:#E4E7EC; --line2:#F2F4F7;
+    --accent:#1659C4; --accent-soft:#EEF4FF; --ok:#0A8F4E; --ok-dark:#087A42; --warn:#E8A317; --no:#C8261B;
+    --display:'Inter Tight', Inter, system-ui, sans-serif; --body:Inter, system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; margin: 0; }
+  body { font-family: var(--body); color: var(--text); background: #fff; display: flex; flex-direction: column;
+    user-select: none; -webkit-font-smoothing: antialiased; position: relative; }
+  button { font: inherit; color: inherit; }
+  h1, p { margin: 0; }
+
+  /* topo */
+  .tu-topo { display: flex; align-items: center; gap: 18px; padding: 13px 24px; border-bottom: 2px solid var(--line); flex-shrink: 0; }
+  .tu-marca { display: inline-flex; align-items: center; gap: 8px; height: 37px; font-family: var(--display); font-weight: 700; font-size: 24px;
+    letter-spacing: .04em; color: var(--accent); }
+  .tu-marca i { font-size: 22px; }
+  .tu-divisor { width: 2px; align-self: stretch; background: var(--line); }
+  .tu-topo-txt { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
+  .tu-topo-txt b { font-family: var(--display); font-weight: 600; font-size: 22px; }
+  .tu-topo-txt span { font-size: 16px; color: var(--muted); }
+  .tu-sinal { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--ok);
+    padding: 8px 16px; border-radius: 999px; border: 2px solid var(--line); white-space: nowrap; }
+  .tu-sinal i { width: 12px; height: 12px; border-radius: 50%; background: #12B76A; }
+
+  /* palco */
+  .tu-palco { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 21px 24px; }
+  .tu-tela { width: 100%; max-width: 1100px; text-align: center; }
+  .tu-tela h1 { font-family: var(--display); font-weight: 600; margin: 8px 0 14px; font-size: 45px; line-height: 1.1; letter-spacing: -.02em; }
+  .tu-lead { font-size: 25px; color: var(--muted); margin: 0 0 24px; line-height: 1.45; }
+  .tu-peq { font-size: 18px; color: var(--muted); line-height: 1.5; }
+  .tu-eyebrow { display: block; font-size: 17px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .tu-giro { width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 50%; border: 6px solid var(--line); border-top-color: var(--accent); animation: tu-gira 1s linear infinite; }
+  @keyframes tu-gira { to { transform: rotate(360deg); } }
+
+  /* aguardando liberação */
+  .tu-emblema { width: 150px; height: 150px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 40%, #fff 0 52%, transparent 53%), conic-gradient(#0A8F4E 0 25%, #1659C4 0 50%, #0A8F4E 0 75%, #1659C4 0);
+    box-shadow: 0 0 0 6px var(--accent-soft); }
+  .tu-emblema span { font-family: var(--display); font-weight: 700; font-size: 34px; letter-spacing: .06em; color: var(--accent); }
+  .tu-rodape-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px auto 0; max-width: 760px; text-align: left; }
+  .tu-rodape-info span { border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+  .tu-rodape-info small { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+  .tu-rodape-info b { display: block; font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+
+  /* botões */
+  .tu-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 14px; border: 0; border-radius: 22px;
+    font-family: var(--display); font-weight: 600; font-size: 29px; padding: 18px 32px; min-height: 88px; transition: background-color .12s ease; }
+  .tu-btn.pri { background: var(--accent); color: #fff; }
+  .tu-btn.pri.tocado { background: #1249A3; }
+  .tu-btn.sec { background: var(--line2); color: #344054; border: 2px solid var(--line); }
+  .tu-btn.corrigir { background: #FFF8E6; color: #7A4E00; border: 3px solid #F5C451; }
+  .tu-btn.confirmar { background: var(--ok); color: #fff; }
+  .tu-btn.confirmar.tocado { background: var(--ok-dark); }
+  .tu-armar { position: absolute; inset: auto auto 0 0; height: 8px; width: 0; background: rgba(255,255,255,.65); pointer-events: none; }
+  .tu-btn.armando .tu-armar { animation: tu-arma .9s linear forwards; }
+  @keyframes tu-arma { 0% { width: 0; opacity: 1; } 95% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+
+  /* cédula */
+  .tu-tela.larga { max-width: none; height: 100%; display: flex; flex-direction: column; min-height: 0; }
+  .tu-cab-cedula { display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; margin: 0 0 16px; flex-shrink: 0; }
+  .tu-ola { display: block; font-family: var(--display); font-weight: 600; font-size: 38px; letter-spacing: -.02em; line-height: 1.1; }
+  .tu-ola b { font-weight: 600; color: var(--accent); }
+  .tu-cab-cedula small { display: block; color: var(--muted); font-size: 21px; margin-top: 4px; }
+  .tu-tempo { font-family: var(--display); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 34px; border: 3px solid var(--line);
+    border-radius: 20px; padding: 6px 22px; white-space: nowrap; flex-shrink: 0; }
+  .tu-grade { --cw: 186px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, var(--cw)); gap: 16px; align-content: center; justify-content: center; padding: 2px; }
+  .tu-cand { width: var(--cw); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 3px solid var(--line);
+    border-radius: 18px; background: #fff; transition: border-color .12s, background-color .12s; }
+  .tu-cand.tocado { border-color: var(--accent); background: var(--accent-soft); }
+  .tu-foto { display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 600; color: #fff; letter-spacing: .02em; }
+  .tu-cand .tu-foto { width: 100%; aspect-ratio: 1; border-radius: 13px; font-size: 56px; }
+  .tu-num { font-family: var(--display); font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .tu-cand .tu-num { font-size: 18.5px; padding: 1px 13px; }
+  .tu-nome { font-family: var(--display); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+  .tu-cand .tu-nome { font-size: 19.5px; }
+  .tu-setor { color: var(--muted); }
+  .tu-cand .tu-setor { font-size: 13.5px; }
+
+  /* confirmação (tablet deitado: foto ao lado dos dados) */
+  .tu-tela.conf { max-width: 1200px; }
+  .tu-conf-cab h1 { margin-bottom: 0; }
+  .tu-escolha { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 40px; margin: 18px 0; text-align: left; }
+  .tu-escolha .tu-foto { width: 310px; height: 310px; border-radius: 28px; font-size: 120px; border: 3px solid var(--line); }
+  .tu-dados { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .tu-escolha .tu-num { font-size: 32px; padding: 4px 20px; }
+  .tu-escolha .tu-nome { font-size: 52px; letter-spacing: -.02em; }
+  .tu-escolha .tu-setor { font-size: 24px; }
+  .tu-aviso-final { font-size: 21px; color: var(--muted); margin: 0 0 18px; }
+  .tu-aviso-final i { color: var(--soft); margin-right: 6px; }
+  .tu-acoes { display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; max-width: 1000px; margin: 0 auto; }
+
+  /* fim */
+  .tu-fim { font-family: var(--display); font-size: 208px; font-weight: 600; color: var(--ok); letter-spacing: .04em; line-height: 1; }
+
+  /* marca do toque (só ilustra onde a pessoa tocou) */
+  .toque { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(22,89,196,.28);
+    border: 3px solid rgba(22,89,196,.55); pointer-events: none; opacity: 0; transform: scale(.4); z-index: 10; }
+  .toque.on { animation: toque .6s ease-out forwards; }
+  @keyframes toque { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.4); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tu-giro, .tu-btn.armando .tu-armar, .toque.on { animation: none; }
+  }
+</style>
+</head>
+<body>
+<header class="tu-topo">
+  <span class="tu-marca"><i class="fas fa-check-to-slot"></i>NTEC</span>
+  <span class="tu-divisor" aria-hidden="true"></span>
+  <div class="tu-topo-txt"><b>Eleição da CIPA</b><span>Eleição CIPA 2027 · Gestão 2027/2028</span></div>
+  <span class="tu-sinal" title="Conexão"><i aria-hidden="true"></i><span>Conectado</span></span>
+</header>
+
+<main class="tu-palco">
+  <section class="tu-tela" id="tlAguardando" hidden>
+    <div class="tu-emblema" aria-hidden="true"><span>CIPA</span></div>
+    <h1>Aguardando liberação</h1>
+    <p class="tu-lead" style="margin:0">Apresente seu crachá ou documento ao mesário para liberar o seu voto.</p>
+    <div class="tu-rodape-info">
+      <span><small>Tablet</small><b>Urna 02</b></span>
+      <span><small>Aparelho</small><b>Tablet do refeitório</b></span>
+      <span><small>Chave da eleição</small><b>7C1A 9E40 B2D8 53F6</b></span>
+      <span><small>Urnas fecham às</small><b>16:00</b></span>
+    </div>
+  </section>
+
+  <section class="tu-tela larga" id="tlCedula">
+    <div class="tu-cab-cedula">
+      <div>
+        <span class="tu-ola">Olá, <b id="cedEleitor">Juliana Prado</b></span>
+        <small>Toque no candidato da sua escolha.</small>
+      </div>
+      <div class="tu-tempo" id="cedTempo" aria-live="polite">4:41</div>
+    </div>
+    <div class="tu-grade" id="cedGrade"></div>
+  </section>
+
+  <section class="tu-tela conf" id="tlConfirmar" hidden>
+    <div class="tu-conf-cab"><span class="tu-eyebrow">Etapa 1 de 2</span><h1>Este é o seu candidato?</h1></div>
+    <div class="tu-escolha" id="confEscolha"></div>
+    <div class="tu-acoes">
+      <button class="tu-btn corrigir" type="button"><i class="fas fa-arrow-left"></i> Corrigir</button>
+      <button class="tu-btn pri" type="button" id="btnContinuar">Sim, continuar <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+  <section class="tu-tela conf" id="tlConfirmar2" hidden>
+    <div class="tu-conf-cab"><span class="tu-eyebrow">Etapa 2 de 2</span><h1>Confirmar o seu voto?</h1></div>
+    <div class="tu-escolha" id="conf2Escolha"></div>
+    <p class="tu-aviso-final"><i class="fas fa-lock"></i> Depois de confirmar, o voto não pode ser alterado.</p>
+    <div class="tu-acoes">
+      <button class="tu-btn sec" type="button"><i class="fas fa-arrow-left"></i> Voltar</button>
+      <button class="tu-btn confirmar" type="button" id="btnConfirmar"><span class="tu-armar" aria-hidden="true"></span><i class="fas fa-check"></i> Confirmar voto</button>
+    </div>
+  </section>
+
+  <section class="tu-tela" id="tlEnviando" hidden>
+    <div class="tu-giro" aria-hidden="true"></div>
+    <p class="tu-lead">Registrando o seu voto com segurança…</p>
+  </section>
+
+  <section class="tu-tela" id="tlFim" hidden>
+    <div class="tu-fim">FIM</div>
+    <h1>Voto registrado</h1>
+    <p class="tu-lead">Obrigado por participar da eleição da CIPA. Seu voto é secreto.</p>
+  </section>
+</main>
+
+<span class="toque" id="toque" aria-hidden="true"></span>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  // Candidatos fictícios: foto substituída por iniciais sobre um degradê.
+  var CANDIDATOS = [
+    [1, 'Ana Costa', 'Produção', '#3B82F6,#1E40AF'],
+    [2, 'Bruno Teixeira', 'Manutenção', '#0EA5E9,#0369A1'],
+    [3, 'Daniela Rocha', 'Qualidade', '#14B8A6,#0F766E'],
+    [4, 'Eduardo Martins', 'Logística', '#8B5CF6,#5B21B6'],
+    [5, 'Fernanda Alves', 'Almoxarifado', '#F59E0B,#B45309'],
+    [6, 'Gustavo Ribeiro', 'Injeção', '#10B981,#047857'],
+    [7, 'Helena Duarte', 'Montagem', '#EC4899,#9D174D'],
+    [8, 'Igor Nascimento', 'Expedição', '#6366F1,#3730A3'],
+    [9, 'Larissa Moura', 'Recursos Humanos', '#F97316,#C2410C'],
+    [10, 'Mateus Ferreira', 'Ferramentaria', '#64748B,#334155']
+  ];
+  var TELAS = ['tlAguardando', 'tlCedula', 'tlConfirmar', 'tlConfirmar2', 'tlEnviando', 'tlFim'];
+
+  function iniciais(nome) { var p = nome.split(' '); return p[0][0] + p[p.length - 1][0]; }
+  function num(n) { return String(n).padStart(2, '0'); }
+  function foto(c) {
+    var cores = c[3].split(',');
+    return '<div class="tu-foto" style="background:linear-gradient(135deg,' + cores[0] + ',' + cores[1] + ')">' + iniciais(c[1]) + '</div>';
+  }
+
+  $('cedGrade').innerHTML = CANDIDATOS.map(function (c, i) {
+    return '<button type="button" class="tu-cand" data-i="' + i + '">' + foto(c) +
+      '<div class="tu-num">' + num(c[0]) + '</div><div class="tu-nome">' + c[1] + '</div><div class="tu-setor">' + c[2] + '</div></button>';
+  }).join('');
+
+  function mostrar(id) { TELAS.forEach(function (t) { $(t).hidden = t !== id; }); }
+  function montarEscolha(box, c) {
+    box.innerHTML = foto(c) + '<div class="tu-dados"><div class="tu-num">Nº ' + num(c[0]) + '</div><div class="tu-nome">' + c[1] +
+      '</div><div class="tu-setor">' + c[2] + '</div></div>';
+  }
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // fica parada na cédula
+
+  // ---- simulação: um eleitor vota, a tela volta a aguardar e o mesário libera o próximo ----
+  var ELEITORES = ['Juliana Prado', 'Roberto Antunes', 'Camila Freitas'];
+  var ESCOLHAS = [6, 2, 8];
+  var rodada = 0;
+  var segundos = 281;
+  var contando = true;
+
+  function tempo() {
+    $('cedTempo').textContent = Math.floor(segundos / 60) + ':' + String(segundos % 60).padStart(2, '0');
+  }
+  setInterval(function () {
+    if (!contando || document.hidden) return;
+    if (segundos > 0) segundos--;
+    tempo();
+  }, 1000);
+
+  function tocar(el) {
+    var r = el.getBoundingClientRect();
+    var t = $('toque');
+    t.style.left = (r.left + r.width / 2) + 'px';
+    t.style.top = (r.top + r.height / 2) + 'px';
+    t.classList.remove('on');
+    void t.offsetWidth;
+    t.classList.add('on');
+    el.classList.add('tocado');
+  }
+
+  var passos = [];
+  function agenda(ms, fn) { passos.push([ms, fn]); }
+  var cand = null;
+  agenda(3200, function () {
+    cand = CANDIDATOS[ESCOLHAS[rodada % ESCOLHAS.length]];
+    tocar(document.querySelector('.tu-cand[data-i="' + ESCOLHAS[rodada % ESCOLHAS.length] + '"]'));
+  });
+  agenda(500, function () {
+    montarEscolha($('confEscolha'), cand);
+    mostrar('tlConfirmar');
+  });
+  agenda(2600, function () { tocar($('btnContinuar')); });
+  agenda(300, function () {
+    montarEscolha($('conf2Escolha'), cand);
+    $('btnContinuar').classList.remove('tocado');
+    var b = $('btnConfirmar');
+    b.classList.remove('armando', 'tocado');
+    void b.offsetWidth;
+    b.classList.add('armando');
+    mostrar('tlConfirmar2');
+  });
+  agenda(2700, function () { tocar($('btnConfirmar')); });
+  agenda(300, function () { contando = false; mostrar('tlEnviando'); });
+  agenda(1300, function () { mostrar('tlFim'); });
+  agenda(3000, function () { mostrar('tlAguardando'); });
+  agenda(3400, function () {
+    rodada++;
+    document.querySelectorAll('.tu-cand.tocado').forEach(function (el) { el.classList.remove('tocado'); });
+    $('btnConfirmar').classList.remove('tocado', 'armando');
+    $('cedEleitor').textContent = ELEITORES[rodada % ELEITORES.length];
+    segundos = 300;
+    tempo();
+    contando = true;
+    mostrar('tlCedula');
+  });
+
+  function rodar(i) {
+    var p = passos[i % passos.length];
+    setTimeout(function () { p[1](); rodar(i + 1); }, p[0]);
+  }
+  rodar(0);
+})();
+</script>
+</body>
+</html>
