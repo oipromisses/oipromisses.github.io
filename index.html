@@ -116,17 +116,6 @@ section{position:relative;padding:clamp(90px,14vw,180px) 0}
 .mani{font-family:var(--disp);font-weight:700;font-size:clamp(30px,5.2vw,78px);line-height:1.05;letter-spacing:-.035em}
 .mani .w{opacity:.22;transition:none}
 .mani em{font-style:normal;color:var(--lime)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(60px,9vw,120px)}
-.num{position:relative;text-align:center;padding:30px 18px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(170deg,rgba(22,22,30,.8),rgba(12,12,18,.7));backdrop-filter:blur(10px);overflow:hidden;transition:border-color .4s,transform .4s}
-.num:hover{border-color:rgba(198,255,61,.5);transform:translateY(-4px)}
-.num:before{content:"";position:absolute;inset:auto 20% -60% 20%;height:80%;background:radial-gradient(closest-side,rgba(198,255,61,.14),transparent);pointer-events:none}
-.num .ico{width:52px;height:52px;margin:0 auto 16px;border-radius:14px;display:grid;place-items:center;background:rgba(198,255,61,.1);color:var(--lime);border:1px solid rgba(198,255,61,.25)}
-.num .ico svg{width:24px;height:24px}
-.num b{display:flex;justify-content:center;align-items:flex-start;font-family:var(--disp);font-size:clamp(40px,4.4vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.num em{font-style:normal}
-.num b sup{font-size:.45em;color:var(--lime);margin:.12em 0 0 .06em;line-height:1}
-.num span{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
-@media(max-width:800px){.nums{grid-template-columns:1fr 1fr;gap:12px}.num{padding:24px 12px 20px}}
 
 /* projetos horizontais */
 .hz{position:relative;padding:0;overflow:hidden}
@@ -372,12 +361,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="sobre"><div class="wrap">
   <div class="lbl"><b>(01)</b> Manifesto</div>
   <p class="mani" id="mani">Não faço telas bonitas só para enfeitar. Faço <em>sistemas</em> que tiram processos do papel, conversam com o <em>ERP</em>, protegem a <em>infraestrutura</em> e colocam a <em>inteligência artificial</em> para trabalhar a favor das pessoas.</p>
-  <div class="nums">
-    <div class="num"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><b><em data-c="30">0</em><sup>+</sup></b><span>Módulos em produção</span></div>
-    <div class="num"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><b><em data-c="5">0</em><sup>+</sup></b><span>Bancos integrados</span></div>
-    <div class="num"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1 1-1.5 4-1.5 4s3-.5 4-1.5"/><path d="M9 15l-3-3c1.5-4 5-8 12-9-1 7-5 10.5-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></svg></div><b><em data-c="490">0</em><sup>+</sup></b><span>Versões entregues</span></div>
-    <div class="num"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5M2 12v3M22 12v3"/></svg></div><b>24<sup>/7</sup></b><span>Robôs e agentes</span></div>
-  </div>
 </div></section>
 
 <section class="hz" id="projetos">
@@ -519,7 +502,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <a class="fab" id="fab" href="https://www.linkedin.com/in/lusgarocha" target="_blank" rel="noopener" data-hover><i class="devicon-linkedin-plain"></i>Falar comigo</a>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Tela ampliada"><button type="button" id="lbX">Fechar ×</button><div class="lb-w" id="lbW"><div class="lb-f" id="lbF"></div><p id="lbP"></p></div></div>
 
-<footer><div class="wrap"><span>© 2026 Lucas Rocha</span><span>Feito à mão com Three.js · GSAP · Lenis</span><span><a href="#topo" data-hover>Voltar ao topo ↑</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Lucas Rocha</span><span><a href="#topo" data-hover>Voltar ao topo ↑</a></span></div></footer>
 
 <script>
 /* se as bibliotecas não carregarem, libera a página mesmo assim */
@@ -644,10 +627,6 @@ if(!reduce)gsap.ticker.add(function(){mqX+=dir*(1+Math.abs(vel)*.35);var w=mq.sc
 var man=document.getElementById('mani');
 man.innerHTML=man.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g,'<span class="w">$1</span>');
 if(reduce)gsap.set('#mani .w',{opacity:1});else gsap.to('#mani .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#mani',start:'top 80%',end:'bottom 45%',scrub:true}});
-
-/* contadores */
-document.querySelectorAll('[data-c]').forEach(function(b){var ob={v:0};
-  ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:function(){gsap.to(ob,{v:+b.dataset.c,duration:2,ease:'expo.out',onUpdate:function(){b.textContent=Math.round(ob.v);}});}});});
 
 /* projetos: rolagem horizontal fixada (desktop) */
 var trk=document.getElementById('hzT');
